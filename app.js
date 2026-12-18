@@ -937,6 +937,20 @@
       }
     });
 
+    // Botón directo del tabulador de recuperación de datos
+    const bookRecoveryBtn = document.getElementById("bookRecoveryBtn");
+    if (bookRecoveryBtn) {
+      bookRecoveryBtn.addEventListener("click", () => {
+        state.selectedServiceId = "recuperacion-info";
+        els.serviceSelect.value = "recuperacion-info";
+        updateServiceSummary();
+        document.getElementById("agendar").scrollIntoView({ behavior: "smooth" });
+        if (state.selectedDate) {
+          loadSlotsForDate(state.selectedDate);
+        }
+      });
+    }
+
     initPWA();
   }
 

@@ -797,6 +797,227 @@ button, input, select, textarea {
   margin: 0;
 }
 
+/* Recovery Pricing Panel */
+.recovery-panel {
+  margin-top: 2rem;
+  background: var(--surface);
+  border: 1px solid #bae6fd;
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-md);
+}
+
+.recovery-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.75fr);
+  gap: 1.5rem;
+  align-items: center;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.recovery-header h3 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  line-height: 1.2;
+}
+
+.recovery-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.diagnostic-badge {
+  background: linear-gradient(135deg, #0b1220, #162a4a);
+  color: var(--text-light);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.diagnostic-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.diagnostic-badge strong {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  color: #fff;
+}
+
+.diagnostic-badge small {
+  font-size: 0.8rem;
+  color: var(--text-light-muted);
+  line-height: 1.4;
+}
+
+.recovery-tiers {
+  margin-top: 1.35rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.15rem;
+}
+
+.tier-card {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.tier-card-pro {
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+}
+
+.tier-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.tier-head h4 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.tier-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.tier-pill-pro {
+  background: var(--primary);
+  color: #fff;
+}
+
+.tier-desc {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--text-muted);
+}
+
+.tier-prices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  flex-grow: 1;
+}
+
+.tier-prices li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.58rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+}
+
+.tier-prices li span {
+  color: #1e293b;
+}
+
+.tier-prices li strong {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: #0369a1;
+  white-space: nowrap;
+}
+
+.tier-tools {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 0.65rem;
+}
+
+.recovery-terms {
+  margin-top: 1.35rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.recovery-terms h4 {
+  margin: 0 0 0.8rem;
+  font-size: 0.94rem;
+  color: #0f172a;
+}
+
+.terms-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+}
+
+.term-item {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.9rem;
+}
+
+.term-item strong {
+  display: block;
+  font-size: 0.84rem;
+  color: #0c4a6e;
+  margin-bottom: 0.25rem;
+}
+
+.term-item p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.recovery-footer {
+  margin-top: 1.25rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.recovery-footer p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  max-width: 52ch;
+}
+
+.recovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
 /* ============================================================
    BOOKING ENGINE
    ============================================================ */
@@ -1686,8 +1907,14 @@ a.contact-card:hover {
   .hero-grid,
   .booking-shell,
   .app-promo,
-  .contact-grid {
+  .contact-grid,
+  .recovery-header,
+  .recovery-tiers {
     grid-template-columns: 1fr;
+  }
+
+  .terms-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .services-grid {
@@ -1757,8 +1984,22 @@ a.contact-card:hover {
     padding: 3.25rem 0;
   }
 
-  .services-grid {
+  .services-grid,
+  .terms-grid {
     grid-template-columns: 1fr;
+  }
+
+  .recovery-panel {
+    padding: 1.25rem;
+  }
+
+  .tier-prices li {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .recovery-actions .btn {
+    width: 100%;
   }
 
   .booking-card,

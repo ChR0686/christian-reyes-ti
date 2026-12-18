@@ -1,4 +1,4 @@
-const CACHE_NAME = "cr-soporte-ti-v1";
+const CACHE_NAME = "cr-soporte-ti-v2";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
