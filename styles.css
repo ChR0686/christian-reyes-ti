@@ -299,38 +299,7 @@ button, input, select, textarea {
   text-underline-offset: 3px;
 }
 
-/* ============================================================
-   INSTALL BANNER
-   ============================================================ */
-.install-banner {
-  background: linear-gradient(90deg, #0f172a, #172554);
-  color: #fff;
-  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
-}
-
-.install-banner-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.7rem 0;
-}
-
-.install-banner-copy {
-  display: flex;
-  flex-direction: column;
-  font-size: 0.85rem;
-}
-
-.install-banner-copy span {
-  color: #cbd5e1;
-}
-
-.install-banner-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
+/* .icon-close kept for modals */
 
 .icon-close {
   width: 34px;
@@ -662,8 +631,7 @@ button, input, select, textarea {
 }
 
 .section-heading h2,
-.contact-grid h2,
-.app-promo h2 {
+.contact-grid h2 {
   margin: 0 0 0.65rem;
   font-size: clamp(1.7rem, 3vw, 2.35rem);
   line-height: 1.18;
@@ -861,7 +829,7 @@ button, input, select, textarea {
 .recovery-tiers {
   margin-top: 1.35rem;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 1.15rem;
 }
 
@@ -873,11 +841,6 @@ button, input, select, textarea {
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
-}
-
-.tier-card-pro {
-  background: #f0f9ff;
-  border-color: #7dd3fc;
 }
 
 .tier-head {
@@ -900,11 +863,6 @@ button, input, select, textarea {
   letter-spacing: 0.05em;
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
-  background: #e2e8f0;
-  color: #1e293b;
-}
-
-.tier-pill-pro {
   background: var(--primary);
   color: #fff;
 }
@@ -1552,68 +1510,6 @@ button, input, select, textarea {
 }
 
 /* ============================================================
-   APP PROMO
-   ============================================================ */
-.app-promo {
-  background: linear-gradient(135deg, #0b1220, #162a4a);
-  color: #fff;
-  border-radius: var(--radius-lg);
-  padding: 2.25rem;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 2rem;
-  align-items: center;
-  box-shadow: var(--shadow-lg);
-}
-
-.app-promo p {
-  color: var(--text-light-muted);
-  margin: 0 0 1.25rem;
-}
-
-.device-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.4rem;
-}
-
-.device-tags span {
-  font-size: 0.8rem;
-  font-weight: 600;
-  background: rgba(34, 211, 238, 0.14);
-  border: 1px solid rgba(34, 211, 238, 0.35);
-  color: #a5f3fc;
-  padding: 0.28rem 0.75rem;
-  border-radius: 999px;
-}
-
-.app-promo-steps {
-  display: grid;
-  gap: 0.85rem;
-}
-
-.mini-step {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius-sm);
-  padding: 0.9rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.mini-step strong {
-  color: var(--accent);
-  font-size: 0.92rem;
-}
-
-.mini-step span {
-  color: #e2e8f0;
-  font-size: 0.86rem;
-}
-
-/* ============================================================
    CONTACT & FOOTER
    ============================================================ */
 .contact-grid {
@@ -1795,43 +1691,6 @@ a.contact-card:hover {
   padding: 1.35rem 1.4rem 1.5rem;
 }
 
-.modal-intro {
-  margin: 0 0 1rem;
-  color: var(--text-muted);
-  font-size: 0.92rem;
-}
-
-.install-native-box {
-  margin-bottom: 1rem;
-}
-
-.install-guides {
-  display: grid;
-  gap: 0.8rem;
-}
-
-.guide-box {
-  background: #f8fafc;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 0.9rem 1rem;
-}
-
-.guide-box h4 {
-  margin: 0 0 0.4rem;
-  font-size: 0.95rem;
-  color: #0369a1;
-}
-
-.guide-box ol {
-  margin: 0;
-  padding-left: 1.2rem;
-  font-size: 0.87rem;
-  color: var(--text-muted);
-  display: grid;
-  gap: 0.25rem;
-}
-
 .saved-booking-item {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -1906,10 +1765,8 @@ a.contact-card:hover {
 @media (max-width: 980px) {
   .hero-grid,
   .booking-shell,
-  .app-promo,
   .contact-grid,
-  .recovery-header,
-  .recovery-tiers {
+  .recovery-header {
     grid-template-columns: 1fr;
   }
 
@@ -1968,11 +1825,6 @@ a.contact-card:hover {
   .conf-details {
     grid-template-columns: 1fr;
   }
-
-  .install-banner-inner {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
 
 @media (max-width: 600px) {
@@ -2004,8 +1856,7 @@ a.contact-card:hover {
 
   .booking-card,
   .booking-summary-card,
-  .confirmation-card,
-  .app-promo {
+  .confirmation-card {
     padding: 1.25rem;
   }
 
@@ -2015,9 +1866,5 @@ a.contact-card:hover {
 
   .hero-cta .btn {
     width: 100%;
-  }
-
-  .header-actions #headerInstallBtn span {
-    display: none;
   }
 }

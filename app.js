@@ -8,7 +8,6 @@
   }
 
   const STORAGE_KEY = "cr_soporte_bookings_v1";
-  const BANNER_DISMISSED_KEY = "cr_install_banner_dismissed_v1";
 
   const ICONS = {
     monitor: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
@@ -27,7 +26,6 @@
     selectedDate: null, // "YYYY-MM-DD"
     selectedTime: null, // "HH:MM"
     isLiveCalendar: Boolean(CONFIG.calendarScriptUrl && CONFIG.calendarScriptUrl.trim().startsWith("https://")),
-    deferredInstallPrompt: null,
     availabilityCache: new Map(),
     isSubmitting: false
   };
@@ -66,11 +64,6 @@
     currentYear: document.getElementById("currentYear"),
     menuToggle: document.getElementById("menuToggle"),
     mainNav: document.getElementById("mainNav"),
-    installBanner: document.getElementById("installBanner"),
-    dismissInstallBanner: document.getElementById("dismissInstallBanner"),
-    installModal: document.getElementById("installModal"),
-    nativeInstallBox: document.getElementById("nativeInstallBox"),
-    nativeInstallBtn: document.getElementById("nativeInstallBtn"),
     myBookingsModal: document.getElementById("myBookingsModal"),
     myBookingsList: document.getElementById("myBookingsList"),
     openMyBookingsBtn: document.getElementById("openMyBookingsBtn"),
@@ -488,7 +481,7 @@
 
   function buildWhatsappUrl(booking) {
     const lines = [
-      `Hola Ing. Christian Reyes, agendé una cita desde tu app web:`,
+      `Hola Ing. Christian Reyes, agendé una cita desde tu página web:`,
       ``,
       `*Folio:* ${booking.folio}`,
       `*Servicio:* ${booking.serviceName} (${booking.priceLabel})`,
@@ -745,7 +738,7 @@
   }
 
   /* ============================================================
-     MODALES (INSTALAR PWA & MIS CITAS)
+     MODAL (MIS CITAS)
      ============================================================ */
   function openModal(id) {
     document.getElementById(id).classList.remove("hidden");
@@ -793,59 +786,17 @@
     });
   }
 
-  function initPWA() {
+  function cleanupLegacyServiceWorker() {
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {
-          // Ignorar en apertura directa file://
-        });
-      });
+      navigator.serviceWorker.getRegistrations()
+        .then((regs) => regs.forEach((reg) => reg.unregister()))
+        .catch(() => {});
     }
-
-    const isStandalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      window.navigator.standalone === true;
-
-    const dismissed = localStorage.getItem(BANNER_DISMISSED_KEY) === "1";
-    if (!isStandalone && !dismissed) {
-      els.installBanner.classList.remove("hidden");
+    if ("caches" in window) {
+      caches.keys()
+        .then((keys) => keys.forEach((key) => caches.delete(key)))
+        .catch(() => {});
     }
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      state.deferredInstallPrompt = e;
-      els.nativeInstallBox.classList.remove("hidden");
-      if (!isStandalone) {
-        els.installBanner.classList.remove("hidden");
-      }
-    });
-
-    window.addEventListener("appinstalled", () => {
-      state.deferredInstallPrompt = null;
-      els.nativeInstallBox.classList.add("hidden");
-      els.installBanner.classList.add("hidden");
-      showToast("¡App instalada correctamente!");
-    });
-
-    els.nativeInstallBtn.addEventListener("click", async () => {
-      if (!state.deferredInstallPrompt) return;
-      state.deferredInstallPrompt.prompt();
-      await state.deferredInstallPrompt.userChoice;
-      state.deferredInstallPrompt = null;
-      els.nativeInstallBox.classList.add("hidden");
-      closeModal("installModal");
-    });
-
-    els.dismissInstallBanner.addEventListener("click", () => {
-      els.installBanner.classList.add("hidden");
-      localStorage.setItem(BANNER_DISMISSED_KEY, "1");
-    });
-
-    document.querySelectorAll(".install-trigger").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        openModal("installModal");
-      });
-    });
   }
 
   /* ============================================================
@@ -932,7 +883,6 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        closeModal("installModal");
         closeModal("myBookingsModal");
       }
     });
@@ -951,7 +901,7 @@
       });
     }
 
-    initPWA();
+    cleanupLegacyServiceWorker();
   }
 
   init();

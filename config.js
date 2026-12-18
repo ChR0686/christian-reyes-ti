@@ -91,12 +91,12 @@ window.SITE_CONFIG = {
       shortName: "Recuperación de datos",
       price: 350,
       priceLabel: "Desde $350 MXN",
-      priceNote: "Por nivel y capacidad (no por MB)",
+      priceNote: "Por capacidad (no por MB)",
       durationMinutes: 60,
       icon: "database",
       platforms: ["USB / SD", "HDD / SSD", "Windows", "macOS"],
       featured: true,
-      description: "Rescate de archivos borrados, discos con sectores dañados o análisis forense. Diagnóstico opcional desde $150–$300 MXN abonable al total si aceptas el servicio."
+      description: "Recuperación lógica básica de archivos borrados, papelera vaciada, formato rápido o particiones dañadas con herramientas gratuitas como Autopsy, Recuva, PhotoRec y TestDisk. Diagnóstico opcional ($150–$300 MXN) abonable al total."
     },
     {
       id: "asesoria-tecnica",
