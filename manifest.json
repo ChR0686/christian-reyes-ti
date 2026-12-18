@@ -1,0 +1,55 @@
+{
+  "name": "Christian Reyes — Soporte TI y Ciberseguridad",
+  "short_name": "CR Soporte TI",
+  "description": "Agenda tu cita con el Ing. en Sistemas y Ciberseguridad Christian Reyes. Consulta precios y disponibilidad en tiempo real.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "lang": "es-MX",
+  "categories": ["business", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Agendar cita",
+      "short_name": "Agendar",
+      "description": "Consultar disponibilidad y reservar una cita",
+      "url": "./index.html#agendar",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Ver precios",
+      "short_name": "Precios",
+      "description": "Lista de servicios y tarifas",
+      "url": "./index.html#precios",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
