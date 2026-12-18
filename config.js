@@ -23,13 +23,9 @@ window.SITE_CONFIG = {
 
   /**
    * URL de tu aplicación web de Google Apps Script (archivo apps-script/Code.gs).
-   * Cuando la pegues aquí, la app leerá la disponibilidad REAL de
-   * christian.nanotec@gmail.com y agendará las citas automáticamente en tu calendario.
-   *
-   * Ejemplo:
-   * calendarScriptUrl: "https://script.google.com/macros/s/AKfycb.../exec"
+   * Conectada en vivo a christian.nanotec@gmail.com.
    */
-  calendarScriptUrl: "",
+  calendarScriptUrl: "https://script.google.com/macros/s/AKfycbxMt76zhqaatbpH0HyS488-_MxU28oMkji9vUNQr6ApoCCtA_tFvy-JdbQf6q3mDcb-Jw/exec",
 
   /**
    * Opcional: si prefieres abrir también un enlace de "Calendario de citas"
