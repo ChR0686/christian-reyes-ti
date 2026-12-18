@@ -25,7 +25,8 @@ window.SITE_CONFIG = {
    * URL de tu aplicación web de Google Apps Script (archivo apps-script/Code.gs).
    * Conectada en vivo a christian.nanotec@gmail.com.
    */
-  calendarScriptUrl: "https://script.google.com/macros/s/AKfycbxMt76zhqaatbpH0HyS488-_MxU28oMkji9vUNQr6ApoCCtA_tFvy-JdbQf6q3mDcb-Jw/exec",
+calendarScriptUrl: "https://script.google.com/macros/s/AKfycbwnbjk5138g7iSRc_FqjklvE27Jzk3RZ7HRaG-AQ2kquG9Ik9BFEq1VhsWlR-l9EWyP-w/exec",
+
 
   /**
    * Opcional: si prefieres abrir también un enlace de "Calendario de citas"
