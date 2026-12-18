@@ -70,7 +70,7 @@ window.SITE_CONFIG = {
       icon: "monitor",
       platforms: ["Windows"],
       featured: true,
-      description: "Instalación limpia o actualización de sistema operativo Windows 11, controladores esenciales y paquetería Office lista para trabajar."
+      description: "Instalación limpia  de sistema operativo Windows 11, controladores esenciales y paquetería Office lista para trabajar."
     },
     {
       id: "actualizacion-so",
@@ -89,14 +89,14 @@ window.SITE_CONFIG = {
       id: "recuperacion-info",
       name: "Recuperación de información",
       shortName: "Recuperación de datos",
-      price: 200,
-      priceLabel: "Desde $200 MXN",
-      priceNote: "Cobro por giga (GB) recuperado",
+      price: 350,
+      priceLabel: "Desde $350 MXN",
+      priceNote: "Por nivel y capacidad (no por MB)",
       durationMinutes: 60,
       icon: "database",
-      platforms: ["Windows", "macOS", "Android", "iOS"],
+      platforms: ["USB / SD", "HDD / SSD", "Windows", "macOS"],
       featured: true,
-      description: "Diagnóstico y rescate de archivos eliminados, particiones dañadas o dispositivos con fallos. El total se calcula según los GB recuperados."
+      description: "Rescate de archivos borrados, discos con sectores dañados o análisis forense. Diagnóstico opcional desde $150–$300 MXN abonable al total si aceptas el servicio."
     },
     {
       id: "asesoria-tecnica",
