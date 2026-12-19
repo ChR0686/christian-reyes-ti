@@ -369,7 +369,7 @@ button, input, select, textarea {
 .hero-grid {
   position: relative;
   display: grid;
-  grid-template-columns: 1.25fr 0.85fr;
+  grid-template-columns: minmax(0, 760px);
   gap: 2.5rem;
   align-items: center;
 }
