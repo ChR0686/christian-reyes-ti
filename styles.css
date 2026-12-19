@@ -483,6 +483,40 @@ button, input, select, textarea {
   color: var(--accent);
 }
 
+.hero-prices-toggle {
+  cursor: pointer;
+  list-style: none;
+  margin-bottom: 0;
+  padding: 0.25rem 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-prices-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.hero-prices-hint {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.hero-prices-chevron {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.hero-prices[open] .hero-prices-chevron {
+  transform: rotate(180deg);
+}
+
+.hero-prices[open] .hero-prices-toggle {
+  margin-bottom: 0.75rem;
+}
+
 .hero-card-meta {
   font-family: var(--font-mono);
   font-size: 0.75rem;

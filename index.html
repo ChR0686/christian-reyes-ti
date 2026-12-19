@@ -111,10 +111,12 @@
 
         <!-- Tarjeta resumen de precios rápidos en hero -->
         <aside class="hero-card" aria-label="Resumen de tarifas y contacto rápido">
-          <div class="hero-card-header">
-            <span class="hero-card-badge">Tarifas transparentes</span>
-            <span class="hero-card-meta">MXN</span>
-          </div>
+          <details class="hero-prices">
+            <summary class="hero-card-header hero-prices-toggle">
+              <span class="hero-card-badge">Tarifas transparentes</span>
+              <span class="hero-prices-hint">Ver precios <span class="hero-prices-chevron" aria-hidden="true">▾</span></span>
+              <span class="hero-card-meta">MXN</span>
+            </summary>
           <ul class="quick-price-list">
             <li>
               <span>Windows 11 + Office</span>
@@ -137,6 +139,7 @@
               <strong>$100</strong>
             </li>
           </ul>
+          </details>
           <div class="hero-card-footer">
             <a href="tel:+523313861659" class="contact-mini">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
