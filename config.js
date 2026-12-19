@@ -71,12 +71,13 @@ calendarScriptUrl: "https://script.google.com/macros/s/AKfycbwnbjk5138g7iSRc_Fqj
       icon: "monitor",
       platforms: ["Windows"],
       featured: true,
-      description: "Instalación limpia  de sistema operativo Windows 11, controladores esenciales y paquetería Office lista para trabajar.",
+      description: "Instalación limpia de sistema operativo Windows 11, controladores esenciales y paquetería de oficina lista para trabajar: Office con tu licencia, o LibreOffice/OpenOffice original incluido sin costo.",
       extras: [
         { name: "Respaldo y restauración de tus archivos", priceLabel: "Incluido" },
-        { name: "Servicio a domicilio en la zona", priceLabel: "Incluido" }
+        { name: "Servicio a domicilio en la zona", priceLabel: "Incluido" },
+        { name: "LibreOffice/OpenOffice original (gratuito)", priceLabel: "Incluido" }
       ],
-      finePrint: "* El precio es por el servicio de instalación. Las licencias originales de Windows 11 y Office debe proporcionarlas el cliente; no están incluidas. Ver condiciones y precios oficiales al final de la página."
+      finePrint: "* El precio es por el servicio de instalación. Las licencias originales de Windows 11 y Microsoft Office debe proporcionarlas el cliente; no están incluidas. LibreOffice/OpenOffice original va incluido sin costo. Ver condiciones y precios oficiales al final de la página."
     },
     {
       id: "actualizacion-so",
