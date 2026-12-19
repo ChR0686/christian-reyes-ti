@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Quieres una página como esta para tu negocio? — Christian Reyes TI</title>
+  <meta name="description" content="Sistema de citas en línea para tu negocio: tus clientes agendan solos, recibes la alerta con su WhatsApp y todo queda registrado en Excel en la nube. Paquetes desde $6,500 MXN." />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .pkg-hero { background: var(--bg-dark); color: var(--text-light); padding: 3.5rem 0 2.5rem; text-align: center; }
+    .pkg-hero h1 { margin: 0 0 .75rem; font-size: clamp(1.6rem, 4.5vw, 2.4rem); line-height: 1.2; }
+    .pkg-hero p { margin: 0 auto; max-width: 640px; color: var(--text-light-muted); }
+    .pkg-wrap { max-width: 1080px; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+    .pkg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .pkg-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem 1.5rem; box-shadow: var(--shadow-md); display: flex; flex-direction: column; }
+    .pkg-card.featured { border: 2px solid var(--primary); position: relative; }
+    .pkg-badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--primary); color: #fff; font-size: .78rem; font-weight: 700; padding: .25rem .8rem; border-radius: 999px; white-space: nowrap; }
+    .pkg-card h2 { margin: 0 0 .25rem; font-size: 1.25rem; }
+    .pkg-price { font-size: 2rem; font-weight: 800; color: var(--primary); margin: .5rem 0 .15rem; }
+    .pkg-price small { font-size: .9rem; font-weight: 600; color: var(--text-muted); }
+    .pkg-card ul { margin: 1rem 0 1.5rem; padding-left: 1.15rem; color: var(--text-muted); flex: 1; }
+    .pkg-card li { margin-bottom: .45rem; }
+    .pkg-cta { display: block; text-align: center; background: var(--whatsapp); color: #fff; font-weight: 700; text-decoration: none; padding: .85rem 1rem; border-radius: var(--radius-md); }
+    .pkg-cta:hover { background: var(--whatsapp-hover); }
+    .pkg-note { text-align: center; color: var(--text-muted); margin-top: 2rem; }
+    .pkg-steps { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem 1.5rem; margin-top: 2rem; box-shadow: var(--shadow-sm); }
+    .pkg-steps h2 { margin-top: 0; }
+    .pkg-steps ol { color: var(--text-muted); padding-left: 1.25rem; }
+    .pkg-steps li { margin-bottom: .5rem; }
+    .pkg-back { display: inline-block; margin-top: 2rem; color: var(--primary); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="pkg-hero">
+    <div class="pkg-wrap" style="padding-top:0;padding-bottom:0;">
+      <h1>Tus clientes agendan solos.<br />Tú solo recibes la alerta.</h1>
+      <p>¿Te gustó esta página? Puedo crear una igual para tu negocio: agenda en línea, confirmación automática y registro de cada cita en Excel en la nube, sin que escribas nada.</p>
+    </div>
+  </header>
+
+  <main class="pkg-wrap">
+    <div class="pkg-grid">
+      <article class="pkg-card">
+        <h2>Básico</h2>
+        <p class="pkg-price">$6,500 <small>MXN fijo</small></p>
+        <ul>
+          <li>Página de tu negocio con servicios y precios</li>
+          <li>Botón directo a tu WhatsApp</li>
+          <li>Formulario de citas que llega a tu correo</li>
+          <li>Diseño adaptable a celular y computadora</li>
+        </ul>
+        <a class="pkg-cta" target="_blank" rel="noopener" href="https://wa.me/523313861659?text=Hola%20Christian%2C%20me%20interesa%20el%20paquete%20B%C3%A1sico%20de%20p%C3%A1gina%20con%20citas%20para%20mi%20negocio.">Quiero el Básico</a>
+      </article>
+
+      <article class="pkg-card featured">
+        <span class="pkg-badge">El sistema de esta página</span>
+        <h2>Profesional</h2>
+        <p class="pkg-price">$12,000 <small>MXN fijo</small></p>
+        <ul>
+          <li>Todo lo del paquete Básico</li>
+          <li>Agenda con tus horarios reales y bloqueo de horarios ocupados</li>
+          <li>Sincronización automática con Google Calendar</li>
+          <li>Confirmación automática al cliente</li>
+          <li>Alerta inmediata para ti con el WhatsApp del cliente</li>
+        </ul>
+        <a class="pkg-cta" target="_blank" rel="noopener" href="https://wa.me/523313861659?text=Hola%20Christian%2C%20me%20interesa%20el%20paquete%20Profesional%20de%20p%C3%A1gina%20con%20citas%20para%20mi%20negocio.">Quiero el Profesional</a>
+      </article>
+
+      <article class="pkg-card">
+        <h2>Premium con IA</h2>
+        <p class="pkg-price">$20,000 <small>MXN fijo</small></p>
+        <ul>
+          <li>Todo lo del paquete Profesional</li>
+          <li>Registro automático de cada cita en Excel / Google Sheets en la nube: folio, cliente, teléfono, servicio, precio y estado</li>
+          <li>Asistente con inteligencia artificial (Muse / Gemini) que te avisa de citas nuevas y te ayuda a responder mensajes</li>
+          <li>Recordatorios antes de cada cita</li>
+        </ul>
+        <a class="pkg-cta" target="_blank" rel="noopener" href="https://wa.me/523313861659?text=Hola%20Christian%2C%20me%20interesa%20el%20paquete%20Premium%20con%20IA%20para%20mi%20negocio.">Quiero el Premium</a>
+      </article>
+    </div>
+
+    <p class="pkg-note"><strong>Mensualidad: $999 MXN/mes</strong> en cualquier paquete — incluye hosting, dominio, ajustes, soporte y el costo de los servicios de IA y nube.<br />
+    Forma de pago: 50% de anticipo para empezar y 50% al entregar tu página funcionando.</p>
+
+    <section class="pkg-steps">
+      <h2>¿Cómo funciona?</h2>
+      <ol>
+        <li>Tu cliente entra a tu página y elige servicio, día y hora disponibles, a cualquier hora del día o la noche.</li>
+        <li>Recibe su confirmación automática y la cita se guarda en tu calendario.</li>
+        <li>Tú recibes la alerta con su nombre y WhatsApp para confirmar o reagendar.</li>
+        <li>Con el paquete Premium, cada cita además queda registrada en tu Excel en la nube, lista para llevar tu control.</li>
+      </ol>
+      <p>Un negocio que pierde 2 o 3 citas al mes por no contestar a tiempo recupera la inversión muy rápido.</p>
+    </section>
+
+    <a class="pkg-back" href="./index.html">← Volver a la página principal</a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="currentYear">2026</span> Ing. Christian Reyes — Sistemas y Ciberseguridad.</p>
+      <p class="footer-links">
+        <a href="tel:+523313861659">33 1386 1659</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="mailto:christianolmedo@outlook.com">christianolmedo@outlook.com</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
