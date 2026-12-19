@@ -73,8 +73,8 @@ calendarScriptUrl: "https://script.google.com/macros/s/AKfycbwnbjk5138g7iSRc_Fqj
       featured: true,
       description: "Instalación limpia  de sistema operativo Windows 11, controladores esenciales y paquetería Office lista para trabajar.",
       extras: [
-        { name: "Respaldo y restauración de tus archivos", priceLabel: "+$200" },
-        { name: "Servicio a domicilio en la zona", priceLabel: "+$150" }
+        { name: "Respaldo y restauración de tus archivos", priceLabel: "Incluido" },
+        { name: "Servicio a domicilio en la zona", priceLabel: "Incluido" }
       ],
       finePrint: "* El precio es por el servicio de instalación. Las licencias originales de Windows 11 y Office debe proporcionarlas el cliente; no están incluidas. Ver condiciones y precios oficiales al final de la página."
     },
