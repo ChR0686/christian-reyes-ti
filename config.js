@@ -123,6 +123,8 @@ calendarScriptUrl: "https://script.google.com/macros/s/AKfycbwnbjk5138g7iSRc_Fqj
       shortName: "Red Wi-Fi / módem",
       price: 250,
       priceLabel: "$250 MXN",
+      remotePrice: 150,
+      remotePriceLabel: "$150 MXN",
       priceNote: "A domicilio · $150 remoto",
       durationMinutes: 60,
       icon: "wifi",

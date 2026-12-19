@@ -247,14 +247,27 @@
     updateServiceSummary();
   }
 
+  function getSelectedModality() {
+    const modalityEl = document.querySelector('input[name="modality"]:checked');
+    return modalityEl ? modalityEl.value : "Presencial / Entrega de equipo";
+  }
+
+  function effectivePriceLabel(srv, modality) {
+    if (modality === "Asistencia remota" && srv.remotePriceLabel) {
+      return srv.remotePriceLabel;
+    }
+    return srv.priceLabel;
+  }
+
   function updateServiceSummary() {
     const srv = getService(state.selectedServiceId);
+    const priceLabel = effectivePriceLabel(srv, getSelectedModality());
     els.selectedServiceSummary.innerHTML = `
       <span>${escapeHtml(srv.priceNote)} · Duración aprox. ${srv.durationMinutes} min</span>
-      <strong>${escapeHtml(srv.priceLabel)}</strong>
+      <strong>${escapeHtml(priceLabel)}</strong>
     `;
     els.summaryService.textContent = srv.shortName;
-    els.summaryPrice.textContent = srv.priceLabel;
+    els.summaryPrice.textContent = priceLabel;
     els.summaryDuration.textContent = `${srv.durationMinutes} min`;
   }
 
@@ -690,7 +703,7 @@
       folio: generateFolio(),
       serviceId: service.id,
       serviceName: service.name,
-      priceLabel: service.priceLabel,
+      priceLabel: effectivePriceLabel(service, modality),
       durationMinutes: service.durationMinutes,
       date: state.selectedDate,
       time: state.selectedTime,
@@ -866,6 +879,9 @@
     }
 
     // Formulario
+    document.querySelectorAll('input[name="modality"]').forEach((radio) => {
+      radio.addEventListener("change", updateServiceSummary);
+    });
     els.bookingForm.addEventListener("submit", handleBookingSubmit);
     els.newBookingBtn.addEventListener("click", () => {
       els.confirmationCard.classList.add("hidden");
