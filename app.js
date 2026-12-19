@@ -689,7 +689,7 @@
       return;
     }
     if (name.length < 2) {
-      showFormError("Ingresa tu nombre completo.");
+      showFormError("Ingresa tu nombre y un apellido.");
       document.getElementById("clientName").focus();
       return;
     }
