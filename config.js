@@ -71,7 +71,8 @@ calendarScriptUrl: "https://script.google.com/macros/s/AKfycbwnbjk5138g7iSRc_Fqj
       icon: "monitor",
       platforms: ["Windows"],
       featured: true,
-      description: "Instalación limpia  de sistema operativo Windows 11, controladores esenciales y paquetería Office lista para trabajar."
+      description: "Instalación limpia  de sistema operativo Windows 11, controladores esenciales y paquetería Office lista para trabajar.",
+      finePrint: "* El precio es por el servicio de instalación. Las licencias originales de Windows 11 y Office debe proporcionarlas el cliente; no están incluidas. Ver condiciones y precios oficiales al final de la página."
     },
     {
       id: "actualizacion-so",

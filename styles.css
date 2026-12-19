@@ -768,6 +768,29 @@ button, input, select, textarea {
   gap: 0.35rem;
 }
 
+.service-fine-print {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.license-notes {
+  padding-top: 0;
+}
+
+.license-notes-text {
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.license-notes-text a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
 .tag {
   font-size: 0.72rem;
   font-weight: 600;

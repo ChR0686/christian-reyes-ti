@@ -207,6 +207,7 @@
           <div class="service-tags">
             ${srv.platforms.map((p) => `<span class="tag">${escapeHtml(p)}</span>`).join("")}
           </div>
+          ${srv.finePrint ? `<p class="service-fine-print">${escapeHtml(srv.finePrint)}</p>` : ""}
           <button type="button" class="btn btn-outline btn-block" data-select-service="${escapeHtml(srv.id)}">
             Agendar este servicio
           </button>
