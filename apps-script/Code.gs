@@ -91,6 +91,13 @@ function doPost(e) {
     if (!b.name || !b.phone) {
       return jsonResponse({ ok: false, error: "Nombre y teléfono son obligatorios." });
     }
+    let phoneDigits = String(b.phone).replace(/\D/g, "");
+    if (phoneDigits.startsWith("52") && phoneDigits.length === 12) phoneDigits = phoneDigits.slice(2);
+    if (phoneDigits.startsWith("521") && phoneDigits.length === 13) phoneDigits = phoneDigits.slice(3);
+    if (!/^[2-9]\d{9}$/.test(phoneDigits)) {
+      return jsonResponse({ ok: false, error: "Escribe tu WhatsApp a 10 dígitos, por ejemplo 33 1234 5678." });
+    }
+    b.phone = phoneDigits;
 
     const duration = Math.max(30, Math.min(240, Number(b.durationMinutes) || 60));
     const start = buildLocalDate_(b.date, b.time);

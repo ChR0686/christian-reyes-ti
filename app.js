@@ -640,6 +640,17 @@
     els.confirmationCard.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  function normalizarTelefonoMX(valor) {
+    let digitos = String(valor || "").replace(/\D/g, "");
+    if (digitos.startsWith("52") && digitos.length === 12) digitos = digitos.slice(2);
+    if (digitos.startsWith("521") && digitos.length === 13) digitos = digitos.slice(3);
+    return digitos;
+  }
+
+  function esTelefonoMXValido(valor) {
+    return /^[2-9]\d{9}$/.test(normalizarTelefonoMX(valor));
+  }
+
   async function handleBookingSubmit(event) {
     event.preventDefault();
     if (state.isSubmitting) return;
@@ -667,8 +678,8 @@
       document.getElementById("clientName").focus();
       return;
     }
-    if (phone.replace(/\D/g, "").length < 8) {
-      showFormError("Ingresa un número de teléfono o WhatsApp válido.");
+    if (!esTelefonoMXValido(phone)) {
+      showFormError("Escribe tu WhatsApp a 10 dígitos, por ejemplo 33 1234 5678.");
       document.getElementById("clientPhone").focus();
       return;
     }
@@ -682,7 +693,7 @@
       date: state.selectedDate,
       time: state.selectedTime,
       name,
-      phone,
+      phone: normalizarTelefonoMX(phone),
       email,
       device,
       modality,
