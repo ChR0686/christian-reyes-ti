@@ -207,6 +207,7 @@
           <div class="service-tags">
             ${srv.platforms.map((p) => `<span class="tag">${escapeHtml(p)}</span>`).join("")}
           </div>
+          ${srv.extras ? `<ul class="service-extras">${srv.extras.map((ex) => `<li><span>${escapeHtml(ex.name)}</span><strong>${escapeHtml(ex.priceLabel)}</strong></li>`).join("")}</ul>` : ""}
           ${srv.finePrint ? `<p class="service-fine-print">${escapeHtml(srv.finePrint)}</p>` : ""}
           <button type="button" class="btn btn-outline btn-block" data-select-service="${escapeHtml(srv.id)}">
             Agendar este servicio
