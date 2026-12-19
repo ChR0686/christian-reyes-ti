@@ -102,7 +102,7 @@ calendarScriptUrl: "https://script.google.com/macros/s/AKfycbwnbjk5138g7iSRc_Fqj
       icon: "database",
       platforms: ["USB / SD", "HDD / SSD", "Windows", "macOS"],
       featured: true,
-      description: "Recuperación lógica básica de archivos borrados, papelera vaciada, formato rápido o particiones dañadas con herramientas gratuitas como Autopsy, Recuva, PhotoRec y TestDisk. Diagnóstico opcional ($150–$300 MXN) abonable al total."
+      description: "Recuperación lógica básica de archivos borrados, papelera vaciada, formato rápido o particiones dañadas con herramientas gratuitas como Autopsy, Recuva, PhotoRec y TestDisk. Diagnóstico opcional ($200–$300 MXN) abonable al total."
     },
     {
       id: "asesoria-tecnica",
