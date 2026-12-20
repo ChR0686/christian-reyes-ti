@@ -98,6 +98,10 @@ function doPost(e) {
       return jsonResponse({ ok: false, error: "Escribe tu WhatsApp a 10 dígitos, por ejemplo 33 1234 5678." });
     }
     b.phone = phoneDigits;
+    if (b.privacyConsent !== true) {
+      return jsonResponse({ ok: false, error: "Acepta el aviso de privacidad para confirmar y agendar tu cita." });
+    }
+    const privacyAcceptedAt = Utilities.formatDate(new Date(), "America/Mexico_City", "yyyy-MM-dd HH:mm:ss");
 
     const duration = Math.max(30, Math.min(240, Number(b.durationMinutes) || 60));
     const start = buildLocalDate_(b.date, b.time);
@@ -130,6 +134,7 @@ function doPost(e) {
       "Teléfono / WhatsApp: " + b.phone,
       b.email ? ("Correo cliente: " + b.email) : "",
       b.notes ? ("Descripción del problema: " + b.notes) : "",
+      "Aviso de privacidad aceptado: Sí — " + privacyAcceptedAt + " (America/Mexico_City)",
       "",
       "Agendada desde la App Web — " + CONFIG.brandName
     ]

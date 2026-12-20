@@ -543,9 +543,6 @@
     });
 
     // Si aún no está conectado el Apps Script, invitar directamente al correo del calendario
-    if (!booking.syncedToCalendar && CONFIG.brand.calendarEmail) {
-      params.append("add", CONFIG.brand.calendarEmail);
-    }
 
     return `https://calendar.google.com/calendar/render?${params.toString()}`;
   }
@@ -633,7 +630,7 @@
       els.confSubtitle.textContent = "Tu horario ya quedó registrado automáticamente en el calendario del Ing. Christian Reyes. También puedes enviarla por WhatsApp o guardarla en tu propio calendario.";
     } else {
       els.confTitle.textContent = "¡Solicitud de cita lista!";
-      els.confSubtitle.textContent = `Envía tu confirmación por WhatsApp o haz clic en "Agregar a Google Calendar" para agendarla directamente con ${CONFIG.brand.calendarEmail}.`;
+      els.confSubtitle.textContent = "Envía tu confirmación por WhatsApp a Christian Reyes TI o guarda la cita en tu propio calendario.";
     }
 
     els.confDetails.innerHTML = `

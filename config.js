@@ -15,7 +15,6 @@ window.SITE_CONFIG = {
     phoneDisplay: "33 1386 1659",
     whatsappNumber: "523313861659", // Código de país 52 (México) + 10 dígitos
     email: "christianolmedo@outlook.com",
-    calendarEmail: "christian.nanotec@gmail.com",
     currency: "MXN",
     locale: "es-MX",
     timezone: "America/Mexico_City"
@@ -23,7 +22,7 @@ window.SITE_CONFIG = {
 
   /**
    * URL de tu aplicación web de Google Apps Script (archivo apps-script/Code.gs).
-   * Conectada en vivo a christian.nanotec@gmail.com.
+   * Conectada en vivo al calendario del negocio.
    */
 calendarScriptUrl: "https://script.google.com/macros/s/AKfycbwnbjk5138g7iSRc_FqjklvE27Jzk3RZ7HRaG-AQ2kquG9Ik9BFEq1VhsWlR-l9EWyP-w/exec",
 
