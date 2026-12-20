@@ -123,14 +123,12 @@ calendarScriptUrl: "https://script.google.com/macros/s/AKfycbwnbjk5138g7iSRc_Fqj
       shortName: "Red Wi-Fi / módem",
       price: 250,
       priceLabel: "$250 MXN",
-      remotePrice: 150,
-      remotePriceLabel: "$150 MXN",
-      priceNote: "A domicilio · $150 remoto",
+      priceNote: "Servicio a domicilio",
       durationMinutes: 60,
       icon: "wifi",
       platforms: ["Redes", "Módem", "Router"],
       featured: true,
-      description: "Optimización de red doméstica o de oficina, cambio de contraseñas seguras, cifrado WPA2/WPA3 y protección contra accesos no autorizados."
+      description: "Optimización de red doméstica o de oficina, cambio de contraseñas seguras, cifrado WPA2/WPA3 y protección contra accesos no autorizados. * Incluye explicación y buenas prácticas, consejos de seguridad."
     },
     {
       id: "recuperacion-so",
