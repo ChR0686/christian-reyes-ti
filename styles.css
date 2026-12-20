@@ -1956,3 +1956,24 @@ a.contact-card:hover {
   font-size: 0.82rem;
   opacity: 0.75;
 }
+
+.privacy-consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-top: 0.9rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.privacy-consent input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.15rem;
+  flex: 0 0 auto;
+  accent-color: var(--primary, #0284c7);
+}
+#submitBookingBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

@@ -47,6 +47,7 @@
     bookingForm: document.getElementById("bookingForm"),
     formError: document.getElementById("formError"),
     submitBookingBtn: document.getElementById("submitBookingBtn"),
+    privacyConsent: document.getElementById("privacyConsent"),
     summaryService: document.getElementById("summaryService"),
     summaryPrice: document.getElementById("summaryPrice"),
     summaryDate: document.getElementById("summaryDate"),
@@ -693,6 +694,11 @@
       document.getElementById("clientName").focus();
       return;
     }
+    if (!els.privacyConsent.checked) {
+      showFormError("Acepta el aviso de privacidad para confirmar y agendar tu cita.");
+      els.privacyConsent.focus();
+      return;
+    }
     if (!esTelefonoMXValido(phone)) {
       showFormError("Escribe tu WhatsApp a 10 dígitos, por ejemplo 33 1234 5678.");
       document.getElementById("clientPhone").focus();
@@ -713,6 +719,8 @@
       device,
       modality,
       notes,
+      privacyConsent: true,
+      privacyAcceptedAt: new Date().toISOString(),
       syncedToCalendar: false,
       createdAt: new Date().toISOString()
     };
@@ -758,7 +766,7 @@
       showToast("No se pudo sincronizar ahora; envía tu cita por WhatsApp o Google Calendar.");
     } finally {
       state.isSubmitting = false;
-      els.submitBookingBtn.disabled = false;
+      els.submitBookingBtn.disabled = !els.privacyConsent.checked;
       els.submitBookingBtn.textContent = "Confirmar y agendar cita";
     }
   }
@@ -883,6 +891,13 @@
       radio.addEventListener("change", updateServiceSummary);
     });
     els.bookingForm.addEventListener("submit", handleBookingSubmit);
+    if (els.privacyConsent) {
+      els.submitBookingBtn.disabled = !els.privacyConsent.checked;
+      els.privacyConsent.addEventListener("change", () => {
+        els.submitBookingBtn.disabled = !els.privacyConsent.checked || state.isSubmitting;
+        if (els.privacyConsent.checked) showFormError("");
+      });
+    }
     els.newBookingBtn.addEventListener("click", () => {
       els.confirmationCard.classList.add("hidden");
       document.querySelector(".booking-shell").classList.remove("hidden");
