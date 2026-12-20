@@ -101,6 +101,9 @@ function doPost(e) {
     if (b.privacyConsent !== true) {
       return jsonResponse({ ok: false, error: "Acepta el aviso de privacidad para confirmar y agendar tu cita." });
     }
+    if (b.serviceName === "Configuración de red Wi-Fi / módem" && b.modality === "Asistencia remota") {
+      return jsonResponse({ ok: false, error: "Este servicio es solo a domicilio." });
+    }
     const privacyAcceptedAt = Utilities.formatDate(new Date(), "America/Mexico_City", "yyyy-MM-dd HH:mm:ss");
 
     const duration = Math.max(30, Math.min(240, Number(b.durationMinutes) || 60));

@@ -124,6 +124,7 @@ calendarScriptUrl: "https://script.google.com/macros/s/AKfycbwnbjk5138g7iSRc_Fqj
       price: 250,
       priceLabel: "$250 MXN",
       priceNote: "Servicio a domicilio",
+      homeOnly: true,
       durationMinutes: 60,
       icon: "wifi",
       platforms: ["Redes", "Módem", "Router"],

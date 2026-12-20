@@ -260,8 +260,24 @@
     return srv.priceLabel;
   }
 
+  function applyModalityRules(srv) {
+    const remote = document.querySelector('input[name="modality"][value="Asistencia remota"]');
+    const home = document.querySelector('input[name="modality"][value="A domicilio"]');
+    const hint = document.getElementById("modalityHint");
+    if (!remote || !home) return;
+    if (srv.homeOnly) {
+      if (remote.checked) home.checked = true;
+      remote.disabled = true;
+      if (hint) hint.classList.remove("hidden");
+    } else {
+      remote.disabled = false;
+      if (hint) hint.classList.add("hidden");
+    }
+  }
+
   function updateServiceSummary() {
     const srv = getService(state.selectedServiceId);
+    applyModalityRules(srv);
     const priceLabel = effectivePriceLabel(srv, getSelectedModality());
     els.selectedServiceSummary.innerHTML = `
       <span>${escapeHtml(srv.priceNote)} · Duración aprox. ${srv.durationMinutes} min</span>
