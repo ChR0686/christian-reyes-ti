@@ -428,7 +428,7 @@
 
         if (data && data.ok && Array.isArray(data.slots)) {
           slots = data.slots;
-          renderSyncStatus("live", `Sincronizado en vivo con ${CONFIG.brand.calendarEmail}`);
+          renderSyncStatus("live", "Agenda sincronizada en vivo");
           els.slotsMeta.textContent = "Disponibilidad real de Google Calendar";
         } else {
           throw new Error("Respuesta inválida del servidor de calendario");
@@ -630,7 +630,7 @@
     els.confFolio.textContent = `Folio: ${booking.folio}`;
     if (booking.syncedToCalendar) {
       els.confTitle.textContent = "¡Cita confirmada y agregada al calendario!";
-      els.confSubtitle.textContent = `Tu horario ya quedó registrado automáticamente en el calendario del Ing. Christian Reyes (${CONFIG.brand.calendarEmail}). También puedes enviarla por WhatsApp o guardarla en tu propio calendario.`;
+      els.confSubtitle.textContent = "Tu horario ya quedó registrado automáticamente en el calendario del Ing. Christian Reyes. También puedes enviarla por WhatsApp o guardarla en tu propio calendario.";
     } else {
       els.confTitle.textContent = "¡Solicitud de cita lista!";
       els.confSubtitle.textContent = `Envía tu confirmación por WhatsApp o haz clic en "Agregar a Google Calendar" para agendarla directamente con ${CONFIG.brand.calendarEmail}.`;
