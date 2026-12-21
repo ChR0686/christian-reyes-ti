@@ -275,9 +275,20 @@
     }
   }
 
+  function applyZoneField() {
+    const field = document.getElementById("zoneField");
+    const input = document.getElementById("clientZone");
+    if (!field || !input) return;
+    const isHome = getSelectedModality() === "A domicilio";
+    field.classList.toggle("hidden", !isHome);
+    input.disabled = !isHome;
+    if (!isHome) input.value = "";
+  }
+
   function updateServiceSummary() {
     const srv = getService(state.selectedServiceId);
     applyModalityRules(srv);
+    applyZoneField();
     const priceLabel = effectivePriceLabel(srv, getSelectedModality());
     els.selectedServiceSummary.innerHTML = `
       <span>${escapeHtml(srv.priceNote)} · Duración aprox. ${srv.durationMinutes} min</span>
@@ -524,6 +535,7 @@
       `*Cliente:* ${booking.name}`,
       `*Teléfono:* ${booking.phone}`
     ];
+    if (booking.zone) lines.push(`*Colonia / referencia:* ${booking.zone}`);
     if (booking.email) lines.push(`*Correo:* ${booking.email}`);
     if (booking.notes) lines.push(`*Detalles:* ${booking.notes}`);
     return `https://wa.me/${CONFIG.brand.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
@@ -693,6 +705,7 @@
     const notes = document.getElementById("clientNotes").value.trim();
     const modalityEl = document.querySelector('input[name="modality"]:checked');
     const modality = modalityEl ? modalityEl.value : "Presencial / Entrega de equipo";
+    const zone = modality === "A domicilio" ? document.getElementById("clientZone").value.trim() : "";
 
     if (!state.selectedDate) {
       showFormError("Por favor selecciona una fecha en el calendario.");
@@ -710,6 +723,11 @@
     if (!els.privacyConsent.checked) {
       showFormError("Acepta el aviso de privacidad para confirmar y agendar tu cita.");
       els.privacyConsent.focus();
+      return;
+    }
+    if (modality === "A domicilio" && zone.length < 3) {
+      showFormError("Escribe tu colonia y una referencia breve para el servicio a domicilio.");
+      document.getElementById("clientZone").focus();
       return;
     }
     if (!esTelefonoMXValido(phone)) {
@@ -731,6 +749,7 @@
       email,
       device,
       modality,
+      zone,
       notes,
       privacyConsent: true,
       privacyAcceptedAt: new Date().toISOString(),

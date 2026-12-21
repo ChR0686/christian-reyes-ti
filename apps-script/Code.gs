@@ -104,6 +104,9 @@ function doPost(e) {
     if (b.serviceName === "Configuración de red Wi-Fi / módem" && b.modality === "Asistencia remota") {
       return jsonResponse({ ok: false, error: "Este servicio es solo a domicilio." });
     }
+    if (b.modality === "A domicilio" && (!b.zone || String(b.zone).trim().length < 3)) {
+      return jsonResponse({ ok: false, error: "Escribe tu colonia y una referencia breve para el servicio a domicilio." });
+    }
     const privacyAcceptedAt = Utilities.formatDate(new Date(), "America/Mexico_City", "yyyy-MM-dd HH:mm:ss");
 
     const duration = Math.max(30, Math.min(240, Number(b.durationMinutes) || 60));
@@ -132,6 +135,7 @@ function doPost(e) {
       "Servicio: " + (b.serviceName || ""),
       "Precio estimado: " + (b.priceLabel || ""),
       "Modalidad: " + (b.modality || ""),
+      b.zone ? ("Colonia / referencia: " + b.zone) : "",
       "Equipo / SO: " + (b.device || ""),
       "Cliente: " + b.name,
       "Teléfono / WhatsApp: " + b.phone,
