@@ -51,6 +51,12 @@ calendarScriptUrl: "https://script.google.com/macros/s/AKfycbwnbjk5138g7iSRc_Fqj
   /**
    * Intervalo entre turnos disponibles (minutos) y anticipación mínima (minutos).
    */
+  /**
+   * Fechas cerradas por vacaciones o días festivos (YYYY-MM-DD).
+   * Esos días no se pueden elegir en el calendario de citas.
+   */
+  closedDates: ["2026-12-24", "2026-12-25", "2026-12-26"],
+
   slotIntervalMinutes: 60,
   minLeadMinutes: 60,
   maxDaysAhead: 45,

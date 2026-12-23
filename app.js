@@ -322,6 +322,7 @@
     const today = getTodayStart();
     const maxDate = getMaxDate();
     if (date < today || date > maxDate) return false;
+    if ((CONFIG.closedDates || []).includes(toDateKey(date))) return false;
     const hours = CONFIG.schedule[date.getDay()];
     return Boolean(hours);
   }
