@@ -55,7 +55,7 @@ calendarScriptUrl: "https://script.google.com/macros/s/AKfycbwnbjk5138g7iSRc_Fqj
    * Fechas cerradas por vacaciones o días festivos (YYYY-MM-DD).
    * Esos días no se pueden elegir en el calendario de citas.
    */
-  closedDates: ["2026-12-24", "2026-12-25", "2026-12-26"],
+  closedDates: ["2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"],
 
   slotIntervalMinutes: 60,
   minLeadMinutes: 60,

@@ -88,7 +88,7 @@ function doPost(e) {
     if (!b.date || !/^\d{4}-\d{2}-\d{2}$/.test(b.date) || !b.time || !/^\d{2}:\d{2}$/.test(b.time)) {
       return jsonResponse({ ok: false, error: "Fecha u hora inválida." });
     }
-    if (["2026-12-24", "2026-12-25", "2026-12-26"].includes(b.date)) {
+    if (["2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"].includes(b.date)) {
       return jsonResponse({ ok: false, error: "Ese día no hay servicio. Elige otra fecha, por favor." });
     }
     if (!b.name || !b.phone) {
